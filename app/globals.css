@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Orbitron", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a2980);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  color: #fff;
+}
+
+/* أنيميشن الخلفية */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* لوحة اللعبة */
+.gameboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 90vmin;
+  height: 90vmin;
+  max-width: 420px;
+  max-height: 420px;
+  gap: 10px;
+  padding: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 1s ease-in-out;
+  box-sizing: border-box;
+}
+
+/* المربعات */
+.square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #e0e0e0;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.square:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ألوان X و O */
+.circle {
+  color: #00f7ff;
+  text-shadow: 0 0 15px #00f7ff, 0 0 30px #00e0ff;
+}
+
+.cross {
+  color: #ff3c6d;
+  text-shadow: 0 0 15px #ff3c6d, 0 0 30px #ff1f5a;
+}
+
+/* النصوص */
+.turn {
+  margin-top: 20px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #f9d423;
+  text-shadow: 0 0 10px #f9d423, 0 0 20px rgba(0, 0, 0, 0.7);
+  animation: fadeIn 0.8s ease-in-out;
+  display: flex;
+  justify-content: center;
+}
+
+.winner {
+  margin-top: 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4cafef;
+  text-shadow: 0 0 12px #4cafef, 0 0 24px #2196f3;
+  margin-bottom: 15px;
+  animation: fadeIn 0.8s ease-in-out;
+  display: flex;
+  justify-content: center;
+}
+
+.draw {
+  color: #ff9800;
+  font-size: 1.9rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px #ff9800, 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* أنيميشن fadeIn */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
